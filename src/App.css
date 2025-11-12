@@ -1,0 +1,200 @@
+/* -------- CONTAINER GERAL -------- */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  height: 100%;
+}
+
+/* -------- LOGIN -------- */
+.login-container {
+  display: flex;
+  flex-direction: row;
+  width: 100vw;
+  height: 100vh;
+}
+
+/* Frame da esquerda (login form) */
+.login-left-frame {
+  width: 20%; /* alterado para 20% */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ffffff;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.1);
+}
+
+.login-left-frame form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 80%; /* ajusta o conteúdo dentro do frame menor */
+}
+
+.login-left-frame h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #003366;
+  font-size: 18px;
+}
+
+.login-left-frame input {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+  font-size: 13px;
+}
+
+.login-left-frame button {
+  background-color: #007bff;
+  color: white;
+  padding: 9px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.login-left-frame button:hover {
+  background-color: #0056b3;
+}
+
+/* Frame da direita (imagem ocupando todo o espaço) */
+.login-right-frame {
+  width: 80%; /* alterado para 80% */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f0f4f8;
+  overflow: hidden; /* evita barras de rolagem */
+}
+
+.login-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* preenche todo o frame mantendo proporção */
+}
+
+/* -------- APP PRINCIPAL -------- */
+.app-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+}
+
+/* Menu lateral */
+.sidebar {
+  width: 220px;
+  background-color: #003366;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.sidebar h3 {
+  margin-bottom: 20px;
+}
+
+.sidebar button {
+  background: none;
+  color: white;
+  border: none;
+  margin: 5px 0;
+  padding: 10px;
+  width: 80%;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.sidebar button:hover {
+  background: #0056b3;
+}
+
+/* Conteúdo principal */
+.main-frame {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: #ffffff;
+}
+
+/* -------- TABELAS -------- */
+.apontamento-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px; /* valor padrão para as tabelas */
+}
+
+.apontamento-table th,
+.apontamento-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+.apontamento-table th {
+  background-color: #f2f2f2;
+  text-align: center;
+}
+
+.apontamento-table tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.apontamento-table tr:hover {
+  background-color: #e9ecef;
+}
+
+.apontamento-table input,
+.apontamento-table select {
+  width: 100%;
+  padding: 5px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+/* -------- REDUZIR TAMANHO DA FONTE NO GRID DE APONTAMENTO -------- */
+/* Aplica fonte 8px para toda a tabela e seus elementos filhos */
+.apontamento-grid,
+.apontamento-grid * {
+  font-size: 8px !important;
+  white-space: nowrap; /* evitar quebra de linha */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* -------- LARGURA DINÂMICA PARA COLUNAS DO GRID DE APONTAMENTO -------- */
+.apontamento-grid {
+  table-layout: auto !important; /* largura dinâmica baseada no conteúdo */
+  width: 100%;
+}
+
+.apontamento-grid th,
+.apontamento-grid td {
+  /* Removido width e max-width para largura dinâmica */
+  text-align: center;
+  padding: 6px 8px;
+}
+
+/* -------- COLUNAS NÃO EDITÁVEIS (Código e Coleta) -------- */
+.apontamento-grid td.readonly-cell {
+  background-color: #f9f9f9; /* mesma cor da coluna Bairro */
+  color: #333;
+  cursor: default;
+  padding: 8px;
+  border: 1px solid #ddd;
+  user-select: none; /* evita seleção, opcional */
+}
+
+/* Remove inputs/selects dentro das células readonly */
+.apontamento-grid td.readonly-cell input,
+.apontamento-grid td.readonly-cell select {
+  display: none;
+}
